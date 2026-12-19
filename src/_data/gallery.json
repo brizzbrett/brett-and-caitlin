@@ -1,1 +1,18 @@
-[]
+[
+  { "file": "gallery/christmas-tree.jpg", "alt": "Two friends in matching flannel hoodies, one purple and one red, arm in arm in front of a lit Christmas tree" },
+  { "file": "gallery/game-museum.jpg", "alt": "A friend in glasses side-eyeing the camera while playing a 1992 arcade game at a video game museum" },
+  { "file": "gallery/graduation.jpg", "alt": "Two graduates in caps and gowns pulling faces in a selfie at NJIT commencement" },
+  { "file": "gallery/reception-table.jpg", "alt": "Five friends in shirts and ties grinning around a reception table, with a sixth friend's face edited in behind them" },
+  { "file": "gallery/millennium-falcon.jpg", "alt": "Three friends in sunglasses posing under the Millennium Falcon at a theme park" },
+  { "file": "gallery/bachelor-cracker-barrel.jpg", "alt": "The bachelor party in pink Brett's Bachelor Bonanza trucker hats outside a Cracker Barrel" },
+  { "file": "gallery/tattoo-shop.jpg", "alt": "A friend in a red sweater resting on a table in a pink-walled tattoo shop while an artist works behind her" },
+  { "file": "gallery/peace-signs.jpg", "alt": "Five friends throwing peace signs in a dining room" },
+  { "file": "gallery/cats-window.jpg", "alt": "A fold-eared orange cat in a cat tree staring down the camera, with a black-and-white cat on the windowsill behind" },
+  { "file": "gallery/old-west-saloon.jpg", "alt": "Seven friends in cowboy hats and bandanas around a saloon table in a sepia old-time photo" },
+  { "file": "gallery/old-west-lasso.jpg", "alt": "The same old-time saloon crew in a line, one cowboy roping all the others" },
+  { "file": "gallery/night-selfie.jpg", "alt": "Five friends crowding into a late-night selfie on a city sidewalk" },
+  { "file": "gallery/truck-bed.jpg", "alt": "Five friends riding in the back of a pickup truck, seen through the rear window" },
+  { "file": "gallery/bachelor-dollywood.jpg", "alt": "Five of the bachelor party in matching pink trucker hats in front of the Dollywood sign" },
+  { "file": "gallery/cat-bed.jpg", "alt": "A black-and-white tuxedo cat lounging on a green bedspread" },
+  { "file": "gallery/hot-dog-shirts.jpg", "alt": "Caitlin and three friends holding up matching airbrushed hot dog T-shirts with their names" }
+]

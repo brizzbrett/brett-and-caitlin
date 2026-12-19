@@ -7,7 +7,7 @@ The site is live with "coming soon" notes wherever something isn't decided. Each
 | What | Where it goes | Until then the site shows |
 |---|---|---|
 | How you met, the proposal (a few short paragraphs each, a photo optional) | `src/_data/story.json` → `chapters` | "Our story is on its way" |
-| Engagement photos (originals are fine; they're resized automatically) | put files in `src/assets/photos/`, list them in `src/_data/gallery.json` as `{ "file": "name.jpg", "alt": "what's in the photo" }` | "Engagement photos are coming" |
+| More photos, e.g. engagement photos (16 friends-and-family photos added 2026-12-19; originals are fine, they are resized automatically) | put files in `src/assets/photos/`, list them in `src/_data/gallery.json` as `{ "file": "name.jpg", "alt": "what's in the photo" }` | "Engagement photos are coming" |
 | Wedding party: names, roles, optional photos | `src/_data/story.json` → `party` | (section hidden) |
 | A contact email for guest questions | `src/_data/site.json` → `contactEmail` | (FAQ question and footer line hidden) |
 
