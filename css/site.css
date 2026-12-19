@@ -493,6 +493,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 @media (max-width: 39.99rem) { .reel-frames li:nth-child(3) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .reel-frames .reel-next { transition: none; } }
 .reel-bar { justify-content: center; }
+.reel-stage { position: relative; }
+.reel-pause {
+  position: absolute; z-index: 2; top: 0.5rem; right: 0.5rem; width: 2.75rem; height: 2.75rem; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 50%; cursor: pointer; color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 82%, transparent); box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+.reel-pause[hidden] { display: none; }
+.reel-pause:hover { background: var(--paper); }
+.reel-pause:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.reel-pause svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.reel-pause .i-play, .reel-pause.paused .i-pause { display: none; }
+.reel-pause.paused .i-play { display: inline; }
 
 .photo-groups ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .photo-groups a {
