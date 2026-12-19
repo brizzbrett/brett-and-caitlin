@@ -1,6 +1,7 @@
 [
   {
     "title": "The two of us",
+    "featured": true,
     "photos": [
       { "file": "gallery/dressed-up.jpg", "alt": "Brett and Caitlin dressed up in black for a night out, taking a mirror selfie" },
       { "file": "gallery/lovers-nook.jpg", "alt": "Brett and Caitlin's selfie next to a Lovers Nook trail sign in the woods" },

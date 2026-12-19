@@ -18,7 +18,7 @@ intro: Some of our favorite moments so far. Tap any photo to see it bigger.
 </nav>
 {%- for group in gallery %}
 <h2 class="gallery-group" id="{{ group.title | slugify }}">{{ group.title }}</h2>
-<ul class="gallery">
+<ul class="gallery"{% if group.featured %} data-featured{% endif %}>
   {%- for g in group.photos %}
   <li id="{{ g.file | photoId }}"><button type="button" data-gallery-item aria-label="View larger: {{ g.alt }}"><img src="/assets/photos/{{ g.file }}" alt="{{ g.alt }}" sizes="(min-width: 60rem) 19rem, (min-width: 30rem) 45vw, 92vw" eleventy:widths="480,960,1600"></button></li>
   {%- endfor %}

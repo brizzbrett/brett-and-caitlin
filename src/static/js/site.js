@@ -88,8 +88,10 @@ if (box) {
 }
 
 // Photo reel (home and Our story): a few photos at a time, picked at random from the Photos page, which it reads
-// once. Every 18 seconds they fade to others, one frame after another, and every photo comes up before any repeats.
-// Pause stops it; it starts paused for people who ask for reduced motion, and waits while the page is hidden.
+// once. Every 10 seconds they fade to others, one frame after another. Photos from a featured group ("The two of
+// us", marked data-featured on the Photos page) come up more: the first frame always shows one, and each other
+// frame does half the time. Within each kind, every photo comes up before any repeats.
+// The pause button stops it; it starts paused for people who ask for reduced motion, and waits while the page is hidden.
 const reel = document.querySelector("[data-reel]");
 if (reel) {
   const frames = [...reel.querySelectorAll(".reel-frames > li")];
@@ -98,26 +100,31 @@ if (reel) {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const sizes = "(min-width: 40rem) 22rem, 46vw";
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  let pool = [], deck = [], playing = !still, busy = false;
+  const every = 10000;
+  let pool = [], playing = !still, busy = false;
+  const decks = { true: [], false: [] };
 
   const absolute = (srcset, base) => srcset.split(",").map((part) => {
     const [u, w] = part.trim().split(/\s+/);
     return new URL(u, base).href + (w ? " " + w : "");
   }).join(", ");
-  const draw = (taken) => {
-    for (let tries = 0; tries < pool.length * 2; tries++) {
-      if (!deck.length) deck = pool.map((p) => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-      const next = deck.pop();
+  const shuffled = (list) => list.map((p) => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const drawFrom = (featured, taken) => {
+    const kind = pool.filter((p) => p.featured === featured);
+    for (let tries = 0; tries < kind.length * 2; tries++) {
+      if (!decks[featured].length) decks[featured] = shuffled(kind);
+      const next = decks[featured].pop();
       if (!taken.has(next.id)) return next;
     }
     return null;
   };
+  const draw = (wantFeatured, taken) => drawFrom(wantFeatured, taken) ?? drawFrom(!wantFeatured, taken);
   const swap = async () => {
     if (busy || !pool.length) return;
     busy = true;
     const taken = new Set(frames.map((f) => f.dataset.id));
-    for (const frame of frames.filter((f) => f.offsetParent !== null)) {
-      const next = draw(taken);
+    for (const [i, frame] of frames.filter((f) => f.offsetParent !== null).entries()) {
+      const next = draw(i === 0 || Math.random() < 0.5, taken);
       if (!next) break;
       taken.add(next.id);
       const link = frame.querySelector("a");
@@ -140,11 +147,12 @@ if (reel) {
   };
   const setPlaying = (on) => {
     playing = on;
-    pauseBtn.textContent = on ? "Pause the photos" : "Play the photos";
+    pauseBtn.setAttribute("aria-label", on ? "Pause the photos" : "Play the photos");
+    pauseBtn.classList.toggle("paused", !on);
     if (on) swap();
   };
   pauseBtn.addEventListener("click", () => setPlaying(!playing));
-  setInterval(() => { if (playing && !document.hidden) swap(); }, 18000);
+  setInterval(() => { if (playing && !document.hidden) swap(); }, every);
 
   // Read the Photos page once the page itself has finished loading, so it never slows the first view.
   const load = async () => {
@@ -158,7 +166,7 @@ if (reel) {
           if (el.hasAttribute("src")) el.setAttribute("src", new URL(el.getAttribute("src"), res.url).href);
           el.setAttribute("sizes", sizes);
         });
-        return { id: btn.closest("li").id, pic: document.importNode(pic, true) };
+        return { id: btn.closest("li").id, featured: btn.closest("ul").hasAttribute("data-featured"), pic: document.importNode(pic, true) };
       });
       if (pool.length > frames.length) { pauseBtn.hidden = false; setPlaying(playing); } // first change straight away
     } catch { /* the first few photos stay */ }
