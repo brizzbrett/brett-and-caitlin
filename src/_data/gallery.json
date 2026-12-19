@@ -18,7 +18,8 @@
       { "file": "gallery/polaroid-kiss.jpg", "alt": "A black-and-white instant photo of Brett and Caitlin, with a kiss on the cheek" },
       { "file": "gallery/mirror-peace-signs.jpg", "alt": "Brett and Caitlin's mirror selfie at home, both throwing peace signs while the orange cat watches from the counter" },
       { "file": "gallery/eagles-jerseys.jpg", "alt": "Brett and Caitlin in Eagles gear on the couch with the black dog in a matching Eagles jersey" },
-      { "file": "gallery/bed-selfie.jpg", "alt": "Brett and Caitlin tucked under a pink blanket with the Dalmatian, beneath a neon sign" }
+      { "file": "gallery/bed-selfie.jpg", "alt": "Brett and Caitlin tucked under a pink blanket with the Dalmatian, beneath a neon sign" },
+      { "file": "gallery/tattoo-shop.jpg", "alt": "Getting tattooed in a pink-walled tattoo shop, resting on the table in a red sweater while the artist works" }
     ]
   },
   {
@@ -28,15 +29,15 @@
       { "file": "gallery/bachelor-dollywood.jpg", "alt": "Five of the bachelor party in matching pink trucker hats in front of the Dollywood sign" },
       { "file": "gallery/congrats-cake.jpg", "alt": "Two friends in mouse ears and bachelorette shirts holding a Congrats! cake, with another friend throwing a peace sign from the doorway" },
       { "file": "gallery/bachelor-cracker-barrel.jpg", "alt": "The bachelor party in pink Brett's Bachelor Bonanza trucker hats outside a Cracker Barrel" },
-      { "file": "gallery/dollywood-sweatshirts.jpg", "alt": "Two of the bachelor party in matching orange Dollywood pumpkin sweatshirts at night" }
+      { "file": "gallery/dollywood-sweatshirts.jpg", "alt": "Two of the bachelor party in matching orange Dollywood pumpkin sweatshirts at night" },
+      { "file": "gallery/old-west-saloon.jpg", "alt": "Seven friends in cowboy hats and bandanas around a saloon table in a sepia old-time photo" },
+      { "file": "gallery/old-west-lasso.jpg", "alt": "The same old-time saloon crew in a line, one cowboy roping all the others" }
     ]
   },
   {
     "title": "Friends and family",
     "photos": [
       { "file": "gallery/hat-shop.jpg", "alt": "Five friends trying on wild hats in a novelty shop mirror, including a frilly pink cake hat, a shark hat and a fluffy cloud hat" },
-      { "file": "gallery/old-west-lasso.jpg", "alt": "The same old-time saloon crew in a line, one cowboy roping all the others" },
-      { "file": "gallery/old-west-saloon.jpg", "alt": "Seven friends in cowboy hats and bandanas around a saloon table in a sepia old-time photo" },
       { "file": "gallery/truck-bed.jpg", "alt": "Five friends riding in the back of a pickup truck, seen through the rear window" },
       { "file": "gallery/hot-dog-shirts.jpg", "alt": "Caitlin and three friends holding up matching airbrushed hot dog T-shirts with their names" },
       { "file": "gallery/castle-staircase.jpg", "alt": "Five friends on a red-carpeted stone staircase in a castle-like hall" },
@@ -55,8 +56,7 @@
       { "file": "gallery/concert-selfie.jpg", "alt": "Five friends in a selfie at a stadium concert" },
       { "file": "gallery/night-selfie.jpg", "alt": "Five friends crowding into a late-night selfie on a city sidewalk" },
       { "file": "gallery/peace-signs.jpg", "alt": "Five friends throwing peace signs in a dining room" },
-      { "file": "gallery/blue-light-selfie.jpg", "alt": "Four friends squeezed into a blue-lit selfie at a concert barricade" },
-      { "file": "gallery/tattoo-shop.jpg", "alt": "A friend in a red sweater resting on a table in a pink-walled tattoo shop while an artist works behind her" }
+      { "file": "gallery/blue-light-selfie.jpg", "alt": "Four friends squeezed into a blue-lit selfie at a concert barricade" }
     ]
   },
   {
