@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Brett and Caitlin//Wedding//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wedding-20270502@brett-and-caitlin
+DTSTAMP:20261022T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Brett & Caitlin's wedding
+LOCATION:Dover Hall\, 1500 Manakin Rd\, Manakin-Sabot\, VA 23103
+DESCRIPTION:Details and RSVP: https://caitlinandbrett.wedding/
+URL:https://caitlinandbrett.wedding/
+END:VEVENT
+END:VCALENDAR
