@@ -1,0 +1,13 @@
+{#- A few photos at a time, picked at random from the Photos page and changed every 18 seconds by site.js.
+    Without JavaScript the first three stay put. Each one links to that photo on the Photos page. -#}
+<div class="reel" data-reel>
+  <ul class="reel-frames">
+    {%- for g in gallery[0].photos.slice(0, 3) %}
+    <li data-id="{{ g.file | photoId }}"><a href="/story/photos/#{{ g.file | photoId }}"><img src="/assets/photos/{{ g.file }}" alt="{{ g.alt }}" sizes="(min-width: 40rem) 22rem, 46vw" eleventy:widths="480,960"></a></li>
+    {%- endfor %}
+  </ul>
+  <div class="btn-row reel-bar">
+    <a class="btn" href="/story/photos/" data-reel-source>See all {{ gallery | photoCount }} photos</a>
+    <button class="btn btn-quiet" type="button" data-reel-pause hidden>Pause the photos</button>
+  </div>
+</div>

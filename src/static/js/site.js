@@ -1,4 +1,4 @@
-// Small enhancements: staying up to date, the countdown, the mobile menu, the photo lightbox. The RSVP form lives in rsvp.js.
+// Small enhancements: staying up to date, the countdown, the mobile menu, the photo lightbox, the photo reel. The RSVP form lives in rsvp.js.
 
 // Staying up to date. A site saved to an iPhone Home Screen runs as its own app, with no reload button, and can keep
 // showing an old copy. So when the page opens or comes back to the foreground, it asks for the latest build id
@@ -82,4 +82,86 @@ if (box) {
     if (e.key === "ArrowLeft") show(at - 1);
     if (e.key === "ArrowRight") show(at + 1);
   });
+  // Arriving from the photo reel with a photo's id in the address (#p-the-bean): open that photo.
+  const linked = items.findIndex((btn) => location.hash && "#" + btn.closest("li").id === location.hash);
+  if (linked >= 0) { show(linked); box.showModal(); }
+}
+
+// Photo reel (home and Our story): a few photos at a time, picked at random from the Photos page, which it reads
+// once. Every 18 seconds they fade to others, one frame after another, and every photo comes up before any repeats.
+// Pause stops it; it starts paused for people who ask for reduced motion, and waits while the page is hidden.
+const reel = document.querySelector("[data-reel]");
+if (reel) {
+  const frames = [...reel.querySelectorAll(".reel-frames > li")];
+  const source = reel.querySelector("[data-reel-source]");
+  const pauseBtn = reel.querySelector("[data-reel-pause]");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sizes = "(min-width: 40rem) 22rem, 46vw";
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  let pool = [], deck = [], playing = !still, busy = false;
+
+  const absolute = (srcset, base) => srcset.split(",").map((part) => {
+    const [u, w] = part.trim().split(/\s+/);
+    return new URL(u, base).href + (w ? " " + w : "");
+  }).join(", ");
+  const draw = (taken) => {
+    for (let tries = 0; tries < pool.length * 2; tries++) {
+      if (!deck.length) deck = pool.map((p) => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+      const next = deck.pop();
+      if (!taken.has(next.id)) return next;
+    }
+    return null;
+  };
+  const swap = async () => {
+    if (busy || !pool.length) return;
+    busy = true;
+    const taken = new Set(frames.map((f) => f.dataset.id));
+    for (const frame of frames.filter((f) => f.offsetParent !== null)) {
+      const next = draw(taken);
+      if (!next) break;
+      taken.add(next.id);
+      const link = frame.querySelector("a");
+      const pic = next.pic.cloneNode(true);
+      const img = pic.querySelector("img") ?? pic;
+      img.loading = "eager";
+      pic.classList.add("reel-next");
+      link.append(pic);
+      try { await img.decode(); } catch { /* shows when it arrives */ }
+      link.href = source.href.split("#")[0] + "#" + next.id;
+      frame.dataset.id = next.id;
+      requestAnimationFrame(() => requestAnimationFrame(() => pic.classList.add("in")));
+      setTimeout(() => {
+        [...link.children].filter((c) => c !== pic).forEach((c) => c.remove());
+        pic.classList.remove("reel-next", "in");
+      }, still ? 50 : 1300);
+      await wait(still ? 0 : 600);
+    }
+    busy = false;
+  };
+  const setPlaying = (on) => {
+    playing = on;
+    pauseBtn.textContent = on ? "Pause the photos" : "Play the photos";
+    if (on) swap();
+  };
+  pauseBtn.addEventListener("click", () => setPlaying(!playing));
+  setInterval(() => { if (playing && !document.hidden) swap(); }, 18000);
+
+  // Read the Photos page once the page itself has finished loading, so it never slows the first view.
+  const load = async () => {
+    try {
+      const res = await fetch(source.href.split("#")[0]);
+      const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+      pool = [...doc.querySelectorAll("[data-gallery-item]")].map((btn) => {
+        const pic = btn.querySelector("picture, img");
+        pic.querySelectorAll("source, img").forEach((el) => {
+          if (el.hasAttribute("srcset")) el.setAttribute("srcset", absolute(el.getAttribute("srcset"), res.url));
+          if (el.hasAttribute("src")) el.setAttribute("src", new URL(el.getAttribute("src"), res.url).href);
+          el.setAttribute("sizes", sizes);
+        });
+        return { id: btn.closest("li").id, pic: document.importNode(pic, true) };
+      });
+      if (pool.length > frames.length) { pauseBtn.hidden = false; setPlaying(playing); } // first change straight away
+    } catch { /* the first few photos stay */ }
+  };
+  if (document.readyState === "complete") load(); else addEventListener("load", load);
 }
