@@ -1,0 +1,41 @@
+---
+layout: page.njk
+title: Photos
+cloth: cobalt
+permalink: /story/photos/
+description: Photos of Brett and Caitlin, their friends and family, and their pets.
+intro: Some of our favorite moments so far. Tap any photo to see it bigger.
+---
+{#- Part of Our story (it shares the cornflower), so the site keeps its seven pages and seven flowers.
+    The photos and their groups are in src/_data/gallery.json. -#}
+{%- if gallery.length %}
+<nav class="photo-groups" aria-label="Photo groups">
+  <ul>
+    {%- for group in gallery %}
+    <li><a href="#{{ group.title | slugify }}">{{ group.title }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+{%- for group in gallery %}
+<h2 class="gallery-group" id="{{ group.title | slugify }}">{{ group.title }}</h2>
+<ul class="gallery"{% if group.featured %} data-featured{% endif %}>
+  {%- for g in group.photos %}
+  <li id="{{ g.file | photoId }}"><button type="button" data-gallery-item aria-label="View larger: {{ g.alt }}"><img src="/assets/photos/{{ g.file }}" alt="{{ g.alt }}" sizes="(min-width: 60rem) 19rem, (min-width: 30rem) 45vw, 92vw" eleventy:widths="480,960,1600"></button></li>
+  {%- endfor %}
+</ul>
+{%- endfor %}
+<dialog class="lightbox" data-lightbox aria-label="Photo">
+  <div data-lightbox-stage></div>
+  <div class="lightbox-bar">
+    <button class="btn" type="button" data-lightbox-prev>Previous</button>
+    <button class="btn" type="button" data-lightbox-close>Close</button>
+    <button class="btn" type="button" data-lightbox-next>Next</button>
+  </div>
+</dialog>
+{%- else %}
+<div class="soon">
+  <strong>Photos are coming</strong>
+  <p>We'll post them here soon. After the wedding, this is where the wedding photos will go too.</p>
+</div>
+{%- endif %}
+<p class="btn-row"><a class="btn btn-quiet" href="/story/">Back to our story</a></p>

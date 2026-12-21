@@ -41,7 +41,13 @@ export default function (eleventyConfig) {
     const hash = crypto.createHash("md5").update(fs.readFileSync("./src/static" + url)).digest("hex").slice(0, 8);
     return `${url}?v=${hash}`;
   });
-  eleventyConfig.addFilter("navItem", (nav, url) => nav.find((n) => n.url === url));
+  // The menu item a page belongs to: its own, or for a page inside a section (like /story/photos/), the section's.
+  eleventyConfig.addFilter("navItem", (nav, url) =>
+    nav.find((n) => n.url === url) ??
+    nav.filter((n) => n.url !== "/" && typeof url === "string" && url.startsWith(n.url)).sort((a, b) => b.url.length - a.url.length)[0]);
+  // Photos: how many there are in all the gallery groups, and a photo's id for links (gallery/the-bean.jpg -> p-the-bean).
+  eleventyConfig.addFilter("photoCount", (groups) => groups.reduce((n, g) => n + g.photos.length, 0));
+  eleventyConfig.addFilter("photoId", (file) => "p-" + file.split("/").pop().replace(/\.[^.]+$/, ""));
 
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
   eleventyConfig.addWatchTarget("src/static/");

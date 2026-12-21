@@ -49,6 +49,13 @@ cloth: fern
   </div>
 </section>
 
+{%- if gallery.length %}
+<section class="section section-tight" aria-labelledby="photos-title">
+  <h2 id="photos-title">A few of our photos</h2>
+  {% include "photo-reel.njk" %}
+</section>
+{%- endif %}
+
 <section class="section section-tight" aria-labelledby="pages-title">
   <h2 id="pages-title">Everything you'll need</h2>
   <ul class="cards">

@@ -137,7 +137,7 @@ p, ul, ol, dl { margin: 0 0 1em; }
 }
 .nav a .flower { width: 1.25rem; height: 1.25rem; }
 .nav a:hover { background: color-mix(in srgb, var(--fern) 10%, transparent); }
-.nav a[aria-current="page"] { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--fern); }
+.nav a[aria-current] { background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--fern); }
 .menu-btn {
   font: 600 1rem/1 var(--body); cursor: pointer; background: transparent;
   padding: 0.6rem 1rem; border-radius: 999px; border: 1.5px solid var(--fern); color: var(--fern);
@@ -390,6 +390,8 @@ th { font-weight: 650; color: var(--fern); }
 /* Photo gallery: arched like Dover Hall's windows */
 .gallery { list-style: none; margin: 1.5rem 0; padding: 0; columns: 3 14rem; column-gap: 1rem; }
 .gallery li { break-inside: avoid; margin-bottom: 1rem; }
+.gallery-group { font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.gallery-group + .gallery { margin-top: 0.75rem; }
 .gallery button { all: unset; cursor: zoom-in; display: block; width: 100%; }
 .gallery button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .arch img, .gallery img { border-radius: 999px 999px 10px 10px / 220px 220px 10px 10px; width: 100%; }
@@ -474,3 +476,41 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 }
 .section-tight { padding-top: 0; }
 .section-tight > h2:first-child { margin-top: 0; }
+
+/* ---------- Photo reel (home and Our story) and the Photos page ---------- */
+.reel-frames { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; justify-content: center; gap: clamp(0.75rem, 2.5vw, 1.5rem); }
+.reel-frames li { flex: 1 1 0; max-width: 22rem; }
+.reel-frames a {
+  position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden;
+  border-radius: 999px 999px 10px 10px / 220px 220px 10px 10px;
+  background: color-mix(in srgb, var(--fern) 12%, transparent);
+}
+.reel-frames a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.reel-frames a > picture, .reel-frames a > img { position: absolute; inset: 0; display: block; }
+.reel-frames img { width: 100%; height: 100%; object-fit: cover; }
+.reel-frames .reel-next { opacity: 0; transition: opacity 1.2s ease; }
+.reel-frames .reel-next.in { opacity: 1; }
+@media (max-width: 39.99rem) { .reel-frames li:nth-child(3) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .reel-frames .reel-next { transition: none; } }
+.reel-bar { justify-content: center; }
+.reel-stage { position: relative; }
+.reel-pause {
+  position: absolute; z-index: 2; top: 0.5rem; right: 0.5rem; width: 2.75rem; height: 2.75rem; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: 50%; cursor: pointer; color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 82%, transparent); box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+.reel-pause[hidden] { display: none; }
+.reel-pause:hover { background: var(--paper); }
+.reel-pause:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.reel-pause svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+.reel-pause .i-play, .reel-pause.paused .i-pause { display: none; }
+.reel-pause.paused .i-play { display: inline; }
+
+.photo-groups ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.photo-groups a {
+  display: inline-block; padding: 0.45rem 1rem; border-radius: 999px; text-decoration: none;
+  border: 1.5px solid var(--fern); color: var(--fern); font-weight: 600;
+}
+.photo-groups a:hover { background: color-mix(in srgb, var(--fern) 10%, transparent); }
+h2.gallery-group { scroll-margin-top: 6rem; }
+.gallery li { scroll-margin-top: 6rem; }

@@ -7,7 +7,7 @@ The site is live with "coming soon" notes wherever something isn't decided. Each
 | What | Where it goes | Until then the site shows |
 |---|---|---|
 | How you met, the proposal (a few short paragraphs each, a photo optional) | `src/_data/story.json` → `chapters` | "Our story is on its way" |
-| Engagement photos (originals are fine; they're resized automatically) | put files in `src/assets/photos/`, list them in `src/_data/gallery.json` as `{ "file": "name.jpg", "alt": "what's in the photo" }` | "Engagement photos are coming" |
+| More photos, e.g. engagement photos (63 photos in four groups added 2026-12-19; originals are fine, they are resized automatically) | put files in `src/assets/photos/gallery/`, list them in `src/_data/gallery.json` under a group's `photos` as `{ "file": "gallery/name.jpg", "alt": "what's in the photo" }`; a new `{ "title", "photos" }` entry adds a group. They show on the Photos page (`/story/photos/`, part of Our story, so the site keeps its seven flowers). The home page and Our story show a few at a time, picked at random and changed every 10 seconds; a group with `"featured": true` (The two of us) comes up more often | "Engagement photos are coming" |
 | Wedding party: names, roles, optional photos | `src/_data/story.json` → `party` | (section hidden) |
 | A contact email for guest questions | `src/_data/site.json` → `contactEmail` | (FAQ question and footer line hidden) |
 

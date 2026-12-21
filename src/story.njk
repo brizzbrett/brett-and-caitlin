@@ -35,19 +35,7 @@ intro: How we got here, and some photos along the way.
 
 <h2 id="photos">Photos</h2>
 {%- if gallery.length %}
-<ul class="gallery">
-  {%- for g in gallery %}
-  <li><button type="button" data-gallery-item aria-label="View larger: {{ g.alt }}"><img src="/assets/photos/{{ g.file }}" alt="{{ g.alt }}" sizes="(min-width: 60rem) 19rem, (min-width: 30rem) 45vw, 92vw" eleventy:widths="480,960,1600"></button></li>
-  {%- endfor %}
-</ul>
-<dialog class="lightbox" data-lightbox aria-label="Photo">
-  <div data-lightbox-stage></div>
-  <div class="lightbox-bar">
-    <button class="btn" type="button" data-lightbox-prev>Previous</button>
-    <button class="btn" type="button" data-lightbox-close>Close</button>
-    <button class="btn" type="button" data-lightbox-next>Next</button>
-  </div>
-</dialog>
+{% include "photo-reel.njk" %}
 {%- else %}
 <div class="soon">
   <strong>Engagement photos are coming</strong>

@@ -44,7 +44,7 @@
       <nav class="nav" id="site-nav" aria-label="Site">
         <ul>
         {%- for item in nav %}{% if item.url != "/" %}
-          <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}><svg class="flower" aria-hidden="true"><use href="#f-{{ item.flower }}"/></svg>{{ item.label }}</a></li>
+          <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elif (nav | navItem(page.url)) == item %} aria-current="true"{% endif %}><svg class="flower" aria-hidden="true"><use href="#f-{{ item.flower }}"/></svg>{{ item.label }}</a></li>
         {%- endif %}{% endfor %}
         </ul>
       </nav>
