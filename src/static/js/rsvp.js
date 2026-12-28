@@ -1,5 +1,5 @@
 // The RSVP form. Step 1 finds the guest's party by name; step 2 asks each person in the party;
-// step 3 confirms. Talks to the Google Apps Script web app named in data-endpoint (see apps-script/).
+// step 3 goes to the home page, which shows the confirmation (site.js). Talks to the Google Apps Script web app named in data-endpoint (see apps-script/).
 // Requests are "simple" CORS requests (a GET, and a POST with a text/plain body) because Apps Script
 // can't answer a preflight; fetch follows Google's redirect to the response.
 
@@ -181,6 +181,16 @@ if (root) {
       ...saved.map((s) => el("li", { text: `${s.guest}: ${s.attending === "Yes" ? "coming" : "not coming"}` })));
     reply.hidden = true;
     done.hidden = false;
-    done.focus();
+    // On to the home page, which thanks them and points to the rest of the site. The confirmation here is what
+    // they see if they come back, or if the browser won't pass the reply along.
+    try {
+      sessionStorage.setItem("rsvp-sent", JSON.stringify({
+        at: Date.now(),
+        text: done.querySelector("[data-rsvp-done-text]").textContent,
+        coming: coming > 0,
+        summary: [...done.querySelectorAll("[data-rsvp-summary] li")].map((li) => li.textContent),
+      }));
+      location.assign(done.querySelector("[data-rsvp-home]").href);
+    } catch { done.focus(); }
   });
 }
