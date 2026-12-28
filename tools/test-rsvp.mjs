@@ -178,9 +178,17 @@ try {
     await page.fill("#rsvp-song", "Dancing Queen");
     await page.screenshot({ path: path.join(root, "shots", `rsvp-form-${label}.png`), fullPage: true });
     await page.click("text=Send RSVP");
-    await page.waitForSelector("[data-rsvp-done]:not([hidden])");
-    check(`[${label}] confirmation lists the party`, (await page.textContent("[data-rsvp-summary]")).includes("Charles Babbage: coming"));
-    await page.screenshot({ path: path.join(root, "shots", `rsvp-done-${label}.png`), fullPage: true });
+    await page.waitForSelector("[data-rsvp-sent]:not([hidden])");
+    check(`[${label}] sending goes to the home page`, new URL(page.url()).pathname === "/");
+    check(`[${label}] confirmation lists the party`, (await page.textContent("[data-rsvp-sent-summary]")).includes("Charles Babbage: coming"));
+    check(`[${label}] confirmation is in view and has focus`, await page.evaluate(() => {
+      const box = document.querySelector("[data-rsvp-sent]");
+      const top = document.querySelector("#rsvp-sent-title").getBoundingClientRect().top;
+      return document.activeElement === box && top > 0 && top < innerHeight;
+    }));
+    check(`[${label}] confirmation links to the schedule`, await page.isVisible("[data-rsvp-sent] a[href='/schedule/']"));
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(root, "shots", `rsvp-done-${label}.png`) });
     const rows = b.tabs.Responses.filter((r) => r[1] === "P01");
     check(`[${label}] the reply landed in the sheet`, rows.length === 2 && rows.some((r) => r[2] === "Ada Lovelace" && r[6] === "vegetarian"));
 
@@ -193,9 +201,26 @@ try {
     await page.waitForTimeout(2600);
     await page.getByLabel("No, just me").check();
     await page.click("text=Send RSVP");
-    await page.waitForSelector("[data-rsvp-done]:not([hidden])");
+    await page.waitForSelector("[data-rsvp-sent]:not([hidden])");
     const after = b.tabs.Responses.filter((r) => r[1] === "P01");
     check(`[${label}] changing the reply updates rows in place`, after.length === 2 && after.some((r) => r[3] === "Plus-one" && r[4] === "No"));
+    // Someone who can't come isn't pointed at the schedule or travel, and the thank-you doesn't linger.
+    await page.goto(`http://127.0.0.1:${server.address().port}/rsvp/`);
+    await page.fill("#rsvp-name", "Ada Lovelace");
+    await page.click("text=Find my invitation");
+    await page.waitForSelector("[data-rsvp-reply]:not([hidden])");
+    await page.waitForTimeout(2600);
+    await page.getByLabel("Regretfully declines").check();
+    await page.click("text=Send RSVP");
+    await page.waitForSelector("[data-rsvp-sent]:not([hidden])");
+    check(`[${label}] declining shows a fitting thank-you`, (await page.textContent("[data-rsvp-sent-text]")).includes("We'll miss you")
+      && !(await page.isVisible("[data-rsvp-sent] a[href='/schedule/']")) && (await page.isVisible("[data-rsvp-sent] a[href='/story/photos/']")));
+    await page.evaluate(() => {
+      const old = JSON.parse(sessionStorage.getItem("rsvp-sent"));
+      sessionStorage.setItem("rsvp-sent", JSON.stringify({ ...old, at: old.at - 180000 }));
+    });
+    await page.reload();
+    check(`[${label}] the thank-you is gone later`, !(await page.isVisible("[data-rsvp-sent]")));
     // A household with children replies on one form, with the children tagged.
     await page.goto(`http://127.0.0.1:${server.address().port}/rsvp/`);
     await page.fill("#rsvp-name", "Jamie Rivers");

@@ -4,6 +4,22 @@ cloth: fern
 ---
 {%- set calText = site.names[0] + " & " + site.names[1] + "'s wedding" %}
 {%- set calWhere = site.venue.name + ", " + site.venue.street + ", " + site.venue.city + ", " + site.venue.state + " " + site.venue.zip %}
+{#- Shown by site.js to someone who has just sent their RSVP. -#}
+<section class="rsvp-sent" data-rsvp-sent hidden tabindex="-1" aria-labelledby="rsvp-sent-title">
+  <div class="rsvp-sent-card">
+    <svg class="flower" aria-hidden="true"><use href="#f-cranesbill"/></svg>
+    <h2 id="rsvp-sent-title">Thank you!</h2>
+    <p data-rsvp-sent-text></p>
+    <ul class="summary" data-rsvp-sent-summary></ul>
+    <p>While you're here, have a look around.</p>
+    <div class="btn-row">
+      <a class="btn" href="/schedule/" data-if-coming>Schedule</a>
+      <a class="btn" href="/travel/" data-if-coming>Plan your trip</a>
+      <a class="btn btn-quiet" href="/story/photos/">Photos</a>
+    </div>
+    <p class="rsvp-sent-note">Need to change something? <a href="/rsvp/">Search for your name again</a> before {{ site.rsvpDeadline | longDate }}.</p>
+  </div>
+</section>
 <section class="hero" aria-labelledby="hero-title">
   <h1 id="hero-title" class="visually-hidden">{{ site.names[0] }} and {{ site.names[1] }} are getting married</h1>
   <div class="hero-grid">

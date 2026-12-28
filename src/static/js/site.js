@@ -1,4 +1,4 @@
-// Small enhancements: staying up to date, the countdown, the mobile menu, the photo lightbox, the photo reel. The RSVP form lives in rsvp.js.
+// Small enhancements: staying up to date, the countdown, the mobile menu, the photo lightbox, the RSVP thank-you, the photo reel. The RSVP form lives in rsvp.js.
 
 // Staying up to date. A site saved to an iPhone Home Screen runs as its own app, with no reload button, and can keep
 // showing an old copy. So when the page opens or comes back to the foreground, it asks for the latest build id
@@ -85,6 +85,26 @@ if (box) {
   // Arriving from the photo reel with a photo's id in the address (#p-the-bean): open that photo.
   const linked = items.findIndex((btn) => location.hash && "#" + btn.closest("li").id === location.hash);
   if (linked >= 0) { show(linked); box.showModal(); }
+}
+
+// Home, right after someone sends their RSVP (rsvp.js leaves the reply in sessionStorage and comes here): thank them
+// at the top of the page. It's kept for two minutes rather than read once, so the update check above can reload.
+const sent = document.querySelector("[data-rsvp-sent]");
+if (sent) {
+  try {
+    const reply = JSON.parse(sessionStorage.getItem("rsvp-sent"));
+    if (reply && Date.now() - reply.at < 120000) {
+      sent.querySelector("[data-rsvp-sent-text]").textContent = reply.text;
+      sent.querySelector("[data-rsvp-sent-summary]").replaceChildren(...reply.summary.map((line) => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        return li;
+      }));
+      sent.querySelectorAll("[data-if-coming]").forEach((link) => { link.hidden = !reply.coming; });
+      sent.hidden = false;
+      sent.focus();
+    } else sessionStorage.removeItem("rsvp-sent");
+  } catch { /* no storage: the RSVP page showed the confirmation */ }
 }
 
 // Photo reel (home and Our story): a few photos at a time, picked at random from the Photos page, which it reads
