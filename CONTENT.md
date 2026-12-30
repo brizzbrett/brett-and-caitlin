@@ -15,7 +15,7 @@ The site is live with "coming soon" notes wherever something isn't decided. Each
 
 | Question | Where | Until then |
 |---|---|---|
-| Ceremony time, and the times of the other parts of the day | `site.json` → `ceremonyTime` (`"16:30"` style), `schedule.json` → `day[].time` | "Time to come"; the calendar file is an all-day event |
+| ~~Times for the day~~ Done (2026-12-30) | `site.json` → `arrivalTime`, `ceremonyTime`, `endTime` (`"16:30"` style; home page, FAQ and calendar) and `schedule.json` → `day[].time`, `until` | "Time to come"; the calendar file is an all-day event |
 | Any weekend events (welcome party Saturday, rehearsal dinner, Monday brunch)? One idea: Saturday May 1 falls on Valborg weekend, Sweden's bonfire welcome to spring, which would make a natural welcome-party theme | `schedule.json` → `weekend` | (section hidden) |
 | Dress code | the "What should I wear?" answer in `faq.json` | "We'll share the dress code with the invitations" |
 | Plus-ones: only named guests, or some parties? | the "Can I bring a date?" answer in `faq.json`, plus the `Plus-one` column in the Sheet | (question hidden) |
@@ -30,8 +30,6 @@ The site is live with "coming soon" notes wherever something isn't decided. Each
 ## Assumptions to confirm (already on the site)
 
 - **RSVP deadline: Sunday, March 28, 2027** (five weeks out; confirmed by Brett on 2026-11-14). Change it in `site.json` → `rsvpDeadline` and in the Sheet's Settings tab.
-- "Please arrive about 30 minutes early" (Schedule, FAQ).
-- "The night wraps up around 11 PM" (Schedule). That's Dover Hall's usual end time.
 - Accessibility: "let us know in your RSVP and we'll make sure someone's there to help" (FAQ).
 - The hotel list and drive times are from public listings and a routing estimate without traffic. Hyatt House Short Pump, Aloft Richmond West and Residence Inn Richmond Northwest are tagged as Dover Hall partner hotels, from Dover Hall's FAQ.
 - "Things to do" is a starter list (VMFA, Maymont, Lewis Ginter, Belle Isle, Carytown, Scott's Addition, Hardywood West Creek, Hollywood Cemetery). Swap in your own favorites.

@@ -30,11 +30,19 @@ export default function (eleventyConfig) {
 
   // Whole days from now until midnight Eastern on a YYYY-MM-DD date (site.js keeps it current in the browser).
   eleventyConfig.addFilter("daysUntil", (d) => Math.max(0, Math.ceil((Date.parse(d + "T00:00:00-04:00") - Date.now()) / 864e5)));
-  // "16:30" -> "4:30 PM"
-  eleventyConfig.addFilter("clock", (t) => {
-    const [h, m] = t.split(":").map(Number);
-    return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+  // "16:30" -> "4:30 PM"; with an end time, "4:30 to 5:30 PM"
+  eleventyConfig.addFilter("clock", (t, until) => {
+    const parts = (s) => {
+      const [h, m] = s.split(":").map(Number);
+      return [`${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")}`, h < 12 ? "AM" : "PM"];
+    };
+    const [from, half] = parts(t);
+    if (!until) return `${from} ${half}`;
+    const [to, toHalf] = parts(until);
+    return `${from}${half === toHalf ? "" : " " + half} to ${to} ${toHalf}`;
   });
+  // A calendar timestamp in UTC for a time on the wedding day (Eastern daylight time): "20270502T193000Z"
+  eleventyConfig.addFilter("calStamp", (d, t) => new Date(`${d}T${t}:00-04:00`).toISOString().replace(/[-:]|\.\d+/g, ""));
   // "/css/site.css" -> "/css/site.css?v=1a2b3c4d": a new URL whenever the file changes, so browsers don't keep
   // serving a stale copy for the 10 minutes GitHub Pages lets them cache it.
   eleventyConfig.addFilter("bust", (url) => {
