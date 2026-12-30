@@ -13,7 +13,7 @@ intro: The practical things people usually ask.
   {%- if answer %}
   <details>
     <summary>{{ item.q }}</summary>
-    <div class="answer">{{ answer | replace("{deadline}", site.rsvpDeadline | longDate) | safe }}</div>
+    <div class="answer">{{ answer | replace("{deadline}", site.rsvpDeadline | longDate) | replace("{arrival}", site.arrivalTime | clock) | replace("{ceremony}", site.ceremonyTime | clock) | safe }}</div>
   </details>
   {%- endif %}
   {%- endfor %}

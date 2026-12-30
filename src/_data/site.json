@@ -4,7 +4,9 @@
   "description": "Brett and Caitlin are getting married on Sunday, May 2, 2027 at Dover Hall in Manakin-Sabot, Virginia.",
   "date": "2027-05-02",
   "timezone": "America/New_York",
-  "ceremonyTime": null,
+  "arrivalTime": "15:30",
+  "ceremonyTime": "16:00",
+  "endTime": "23:00",
   "venue": {
     "name": "Dover Hall",
     "street": "1500 Manakin Rd",

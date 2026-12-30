@@ -1,10 +1,11 @@
 {
-  "note": "Times are 24-hour \"HH:MM\" strings, or null until they're set. Add weekend events (a welcome party, a farewell brunch) to \"weekend\" with a \"day\" like \"Saturday, May 1\".",
+  "note": "Times are 24-hour \"HH:MM\" strings, or null until they're set; \"until\" is optional. Arrival, ceremony and end times are also in site.json, for the home page, FAQ and calendar. Add weekend events (a welcome party, a farewell brunch) to \"weekend\" with a \"day\" like \"Saturday, May 1\".",
   "weekend": [],
   "day": [
-    { "time": null, "title": "Ceremony", "where": null, "text": "Please arrive about 30 minutes early to park and find your seat." },
-    { "time": null, "title": "Cocktail hour", "where": null, "text": "Drinks and small bites." },
-    { "time": null, "title": "Dinner and dancing", "where": null, "text": "Dinner, toasts, and the dance floor." },
-    { "time": null, "title": "Last dance", "where": null, "text": "The night wraps up around 11 PM." }
+    { "time": "15:30", "title": "Guests arrive", "where": null, "text": "Time to park and find your seat." },
+    { "time": "16:00", "title": "Ceremony", "where": null, "text": "Please be seated before we start." },
+    { "time": "16:30", "until": "17:30", "title": "Cocktail hour", "where": null, "text": "Drinks and small bites." },
+    { "time": "17:30", "until": "23:00", "title": "Dinner and dancing", "where": null, "text": "Dinner, toasts, and the dance floor." },
+    { "time": "23:00", "title": "Guests depart", "where": null, "text": "Safe travels! If you're taking a rideshare, schedule it ahead of time." }
   ]
 }

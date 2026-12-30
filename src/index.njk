@@ -4,6 +4,12 @@ cloth: fern
 ---
 {%- set calText = site.names[0] + " & " + site.names[1] + "'s wedding" %}
 {%- set calWhere = site.venue.name + ", " + site.venue.street + ", " + site.venue.city + ", " + site.venue.state + " " + site.venue.zip %}
+{%- set calDates = (site.date | compactDate) + "/" + (site.date | nextDay | compactDate) %}
+{%- set calDetails = site.url + "/" %}
+{%- if site.arrivalTime and site.ceremonyTime and site.endTime %}
+{%- set calDates = (site.date | calStamp(site.arrivalTime)) + "/" + (site.date | calStamp(site.endTime)) %}
+{%- set calDetails = "Guests arrive at " + (site.arrivalTime | clock) + ". The ceremony starts at " + (site.ceremonyTime | clock) + ". Details and RSVP: " + site.url + "/" %}
+{%- endif %}
 {#- Shown by site.js to someone who has just sent their RSVP. -#}
 <section class="rsvp-sent" data-rsvp-sent hidden tabindex="-1" aria-labelledby="rsvp-sent-title">
   <div class="rsvp-sent-card">
@@ -54,11 +60,11 @@ cloth: fern
       {%- if not site.ceremonyTime %}
       <p>Times will come with the invitations, and they'll be on the <a href="/schedule/">schedule</a> as soon as they're set.</p>
       {%- else %}
-      <p>The ceremony starts at {{ site.ceremonyTime | clock }}. The <a href="/schedule/">schedule</a> has the rest of the day.</p>
+      <p>{% if site.arrivalTime %}Guests arrive at {{ site.arrivalTime | clock }}, and the{% else %}The{% endif %} ceremony starts at {{ site.ceremonyTime | clock }}. The <a href="/schedule/">schedule</a> has the rest of the day.</p>
       {%- endif %}
       <div class="btn-row">
         <a class="btn" href="/brett-and-caitlin-wedding.ics" download>Add to calendar</a>
-        <a class="btn btn-quiet" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ calText | urlencode }}&amp;dates={{ site.date | compactDate }}/{{ site.date | nextDay | compactDate }}&amp;location={{ calWhere | urlencode }}&amp;details={{ (site.url + '/') | urlencode }}">Google Calendar</a>
+        <a class="btn btn-quiet" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ calText | urlencode }}&amp;dates={{ calDates }}&amp;ctz={{ site.timezone | urlencode }}&amp;location={{ calWhere | urlencode }}&amp;details={{ calDetails | urlencode }}">Google Calendar</a>
         <a class="btn btn-quiet" href="{{ site.venue.mapUrl }}">Directions</a>
       </div>
     </div>

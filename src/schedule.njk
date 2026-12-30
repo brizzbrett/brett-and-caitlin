@@ -28,7 +28,7 @@ intro: Everything happens at Dover Hall, so once you're there, you're set for th
 <ol class="timeline">
   {%- for e in schedule.day %}
   <li>
-    {%- if e.time %}<span class="time">{{ e.time | clock }}</span>{% else %}<span class="time tbd">Time to come</span>{% endif %}
+    {%- if e.time %}<span class="time">{{ e.time | clock(e.until) }}</span>{% else %}<span class="time tbd">Time to come</span>{% endif %}
     <h3>{{ e.title }}</h3>
     {%- if e.where %}<p class="meta">{{ e.where }}</p>{% endif %}
     <p>{{ e.text }}</p>
