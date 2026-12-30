@@ -33,9 +33,19 @@ if (root) {
     n.append(...kids);
     return n;
   };
-  const fillMeals = (select) => {
-    select.replaceChildren(el("option", { value: "", text: "Choose one" }), ...meals.map((m) => el("option", { value: m, text: m })));
-  };
+  // The dinner choices (site.json → meals), as cards showing what comes with each dish and its allergens.
+  // The Sheet gets the dish's name.
+  const mealField = (id, title, chosen) => el("div", { class: "field" },
+    el("p", { class: "field-title", id: `${id}-meal-q`, text: title }),
+    el("div", { class: "meals", role: "radiogroup", "aria-labelledby": `${id}-meal-q` },
+      ...meals.map((m) => el("label", { class: "choice meal" },
+        el("input", { type: "radio", name: `${id}-meal`, value: m.name, checked: m.name === chosen }),
+        el("span", {},
+          el("strong", { text: m.name }),
+          m.detail ? el("span", { text: m.detail }) : "",
+          m.tags?.length ? el("span", { class: "meal-tags" }, ...m.tags.map((t) => el("span", { class: "tag", text: t }))) : "",
+          m.contains ? el("span", { class: "meal-contains", text: `Contains ${m.contains}` }) : "")))));
+  const picked = (box, name) => box.querySelector(`input[name="${name}"]:checked`)?.value || "";
   const call = async (init, query = "") => {
     let res;
     try { res = await fetch(endpoint + query, init); } catch { return { ok: false, error: "network" }; }
@@ -56,12 +66,10 @@ if (root) {
         el("div", { class: "choices", role: "radiogroup", "aria-labelledby": `${id}-q` },
           choice("yes", "Joyfully accepts"), choice("no", "Regretfully declines"))),
       el("div", { class: "if-attending" },
-        meals.length && !child ? el("div", { class: "field" }, el("label", { for: `${id}-meal`, text: "Dinner" }), el("select", { id: `${id}-meal`, "data-meal": "" })) : "",
+        meals.length && !child ? mealField(id, "Choose a dinner", prior?.meal) : "",
         el("div", { class: "field" }, el("label", { for: `${id}-dietary`, text: "Allergies or dietary needs" }),
           el("input", { id: `${id}-dietary`, type: "text", "data-dietary": "", value: prior?.dietary || false }))));
-    const select = card.querySelector("[data-meal]");
-    if (select) { fillMeals(select); select.value = prior?.meal || ""; }
-    const sync = () => card.toggleAttribute("data-declined", card.querySelector(`input[name="${id}-attending"]:checked`)?.value === "no");
+    const sync = () => card.toggleAttribute("data-coming", picked(card, `${id}-attending`) === "yes");
     card.addEventListener("change", sync);
     sync();
     return card;
@@ -79,10 +87,8 @@ if (root) {
       plusOne.querySelector(`input[name="po-attending"][value="${yes ? "yes" : "no"}"]`).checked = true;
       plusOne.querySelector("#po-name").value = yes ? p.guest : "";
       plusOne.querySelector("#po-dietary").value = yes ? p.dietary : "";
-      const mealField = plusOne.querySelector("[data-meal-field]");
-      mealField.hidden = !meals.length;
-      if (meals.length) { fillMeals(plusOne.querySelector("#po-meal")); plusOne.querySelector("#po-meal").value = yes ? p.meal : ""; }
-      plusOne.toggleAttribute("data-declined", !yes);
+      plusOne.querySelector("[data-meal-slot]").replaceChildren(meals.length ? mealField("po", "Choose their dinner", yes && p.meal) : "");
+      plusOne.toggleAttribute("data-coming", yes);
     }
     const first = data.responses[0];
     reply.querySelector("#rsvp-song").value = first?.song || "";
@@ -99,7 +105,7 @@ if (root) {
   reply.addEventListener("change", () => { if (replyStatus.classList.contains("error")) say(replyStatus, ""); });
 
   plusOne.addEventListener("change", () => {
-    plusOne.toggleAttribute("data-declined", plusOne.querySelector('input[name="po-attending"]:checked').value === "no");
+    plusOne.toggleAttribute("data-coming", picked(plusOne, "po-attending") === "yes");
   });
 
   find.addEventListener("submit", async (e) => {
@@ -127,10 +133,10 @@ if (root) {
 
   reply.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const guests = [...guestsBox.querySelectorAll("[data-guest]")].map((card) => ({
+    const guests = [...guestsBox.querySelectorAll("[data-guest]")].map((card, i) => ({
       name: card.dataset.guest,
-      attending: card.querySelector("input[type=radio]:checked")?.value,
-      meal: card.querySelector("[data-meal]")?.value || "",
+      attending: picked(card, `g${i}-attending`),
+      meal: picked(card, `g${i}-meal`),
       dietary: card.querySelector("[data-dietary]").value,
     }));
     const missing = guests.find((g) => !g.attending);
@@ -140,9 +146,9 @@ if (root) {
     let po = null;
     if (!plusOne.hidden) {
       po = {
-        attending: plusOne.querySelector('input[name="po-attending"]:checked').value,
+        attending: picked(plusOne, "po-attending"),
         name: plusOne.querySelector("#po-name").value.trim(),
-        meal: meals.length ? plusOne.querySelector("#po-meal").value : "",
+        meal: picked(plusOne, "po-meal"),
         dietary: plusOne.querySelector("#po-dietary").value,
       };
       if (po.attending === "yes" && po.name.split(/\s+/).length < 2) return say(replyStatus, "Please add your guest's first and last name.", true);

@@ -143,8 +143,9 @@ const server = http.createServer((req, res) => {
 
 const methods = [];
 const browser = await chromium.launch();
+const [beef, fish] = JSON.parse(fs.readFileSync(path.join(root, "src/_data/site.json"), "utf8")).meals.map((m) => m.name);
 try {
-  for (const [label, viewport] of [["desktop", { width: 1280, height: 900 }], ["phone", { width: 400, height: 860 }]]) {
+  await Promise.all([["desktop", { width: 1280, height: 900 }], ["phone", { width: 400, height: 860 }]].map(async ([label, viewport]) => {
     const b = makeBackend({ deadline: future }); // a fresh sheet for each run
     const page = await browser.newPage({ viewport });
     const errors = [];
@@ -171,9 +172,19 @@ try {
     await page.waitForTimeout(2600); // a person takes a moment to fill this in
     await page.click("[data-rsvp-reply] button[type=submit]");
     check(`[${label}] unanswered guest is caught`, await page.isVisible("text=Please let us know whether Ada Lovelace can make it."));
+    check(`[${label}] dinner is hidden until they accept`, !(await page.isVisible(".meal")));
+    await page.getByLabel("Regretfully declines").check();
+    check(`[${label}] dinner stays hidden if they decline`, !(await page.isVisible(".meal")));
     await page.getByLabel("Joyfully accepts").check();
+    check(`[${label}] accepting shows the dinners`, (await page.locator("[data-guest] .meal:visible").count()) === 3);
+    await page.click("[data-rsvp-reply] button[type=submit]");
+    check(`[${label}] a missing dinner is caught`, await page.isVisible("text=Please choose a dinner for Ada Lovelace."));
+    await page.check(`input[name="g0-meal"][value="${beef}"]`);
     await page.getByLabel("Yes, I'm bringing a guest").check();
     await page.fill("#po-name", "Charles Babbage");
+    await page.click("[data-rsvp-reply] button[type=submit]");
+    check(`[${label}] the plus-one's missing dinner is caught`, await page.isVisible("text=Please choose a dinner for your guest."));
+    await page.check(`input[name="po-meal"][value="${fish}"]`);
     await page.fill("#g0-dietary", "vegetarian");
     await page.fill("#rsvp-song", "Dancing Queen");
     await page.screenshot({ path: path.join(root, "shots", `rsvp-form-${label}.png`), fullPage: true });
@@ -191,13 +202,15 @@ try {
     await page.screenshot({ path: path.join(root, "shots", `rsvp-done-${label}.png`) });
     const rows = b.tabs.Responses.filter((r) => r[1] === "P01");
     check(`[${label}] the reply landed in the sheet`, rows.length === 2 && rows.some((r) => r[2] === "Ada Lovelace" && r[6] === "vegetarian"));
+    check(`[${label}] both dinners are in the sheet`, rows.find((r) => r[3] === "Guest")[5] === beef && rows.find((r) => r[3] === "Plus-one")[5] === fish);
+    check(`[${label}] the email names the dinners`, b.mail.at(-1).body.includes(`meal: ${beef}`) && b.mail.at(-1).body.includes(`meal: ${fish}`));
 
     // Coming back: the earlier answers are filled in, and sending again updates the same rows.
     await page.goto(`http://127.0.0.1:${server.address().port}/rsvp/`);
     await page.fill("#rsvp-name", "Ada Lovelace");
     await page.click("text=Find my invitation");
     await page.waitForSelector("[data-rsvp-reply]:not([hidden])");
-    check(`[${label}] earlier answers are filled in`, (await page.inputValue("#po-name")) === "Charles Babbage" && (await page.getByLabel("Joyfully accepts").isChecked()));
+    check(`[${label}] earlier answers are filled in`, (await page.inputValue("#po-name")) === "Charles Babbage" && (await page.isChecked(`input[name="g0-meal"][value="${beef}"]`)) && (await page.isChecked(`input[name="po-meal"][value="${fish}"]`)) && (await page.getByLabel("Joyfully accepts").isChecked()));
     await page.waitForTimeout(2600);
     await page.getByLabel("No, just me").check();
     await page.click("text=Send RSVP");
@@ -228,10 +241,17 @@ try {
     await page.waitForSelector("[data-rsvp-reply]:not([hidden])");
     check(`[${label}] the household shares one form`, (await page.locator("[data-guest]").count()) === 3);
     check(`[${label}] children are tagged`, (await page.locator("[data-guest][data-child] .tag").count()) === 2);
+    for (const box of await page.getByLabel("Joyfully accepts").all()) await box.check();
+    check(`[${label}] only the adult is asked about dinner`, (await page.locator(".meals:visible").count()) === 1);
+    await page.check(`input[name="g0-meal"][value="${fish}"]`);
     await page.screenshot({ path: path.join(root, "shots", `rsvp-family-${label}.png`), fullPage: true });
+    await page.waitForTimeout(2600);
+    await page.click("text=Send RSVP");
+    await page.waitForSelector("[data-rsvp-sent]:not([hidden])");
+    check(`[${label}] children can reply without a dinner`, b.tabs.Responses.filter((r) => r[1] === "P06" && r[4] === "Yes").length === 3);
     check(`[${label}] no console errors`, errors.length === 0, errors.join("\n"));
     await page.close();
-  }
+  }));
   check("no CORS preflight was ever sent", !methods.includes("OPTIONS"), methods.join(","));
 } finally {
   await browser.close();
