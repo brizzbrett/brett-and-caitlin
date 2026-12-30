@@ -21,7 +21,8 @@ The site is live with "coming soon" notes wherever something isn't decided. Each
 | Plus-ones: only named guests, or some parties? | the "Can I bring a date?" answer in `faq.json`, plus the `Plus-one` column in the Sheet | (question hidden) |
 | Kids invited? | the "Are kids invited?" answer in `faq.json` | (question hidden) |
 | Unplugged ceremony? | the "Can I take photos during the ceremony?" answer in `faq.json` | (question hidden) |
-| Dinner choices to ask about in the RSVP (plated) or none (buffet/stations) | `site.json` → `meals`, e.g. `["Beef", "Fish", "Vegetarian"]` | no meal question |
+| ~~Dinner choices to ask about in the RSVP~~ Done: three entrees | `site.json` → `meals` (`name`, `detail`, `tags`, `contains`; the Sheet gets the `name`) | no meal question when `null` |
+| Kids' dinner choices | not built yet; children aren't asked | guests marked as children see no dinner question |
 | Wedding hashtag | `site.json` → `hashtag` | none |
 | Gifts (done 2026-11-14) | `src/_data/gifts.json`: the Japan trip fund text, both Venmo handles, and the Zelle QR code in `src/static/gifts/` | live |
 | Hotel room blocks | `travel.json` → `hotelBlocks`: `{ "name", "address", "drive", "code", "cutoff": "2027-04-01", "url" }` | "Room blocks are coming" plus the list of nearby hotels |

@@ -20,5 +20,24 @@
   "hashtag": null,
   "rsvpEndpoint": "https://script.google.com/macros/s/AKfycbzenPtm9Gw776jGbeyPzZ_q7Ek3tdAN9qgo8KDhf_0TqVCuHUHP-n-pT-Zwb-tEcb3xLQ/exec",
   "rsvpDeadline": "2027-03-28",
-  "meals": null
+  "meals": [
+    {
+      "name": "Peppercorn Crusted Beef Tenderloin",
+      "detail": "Roasted garlic pomme purée, charred onion, crispy oyster mushrooms, truffle bordelaise",
+      "tags": ["Gluten-free"],
+      "contains": "milk"
+    },
+    {
+      "name": "Miso Honey Glazed Salmon",
+      "detail": "Dill roasted potatoes, sesame green beans",
+      "tags": [],
+      "contains": "fish (salmon, anchovy), eggs, sesame, wheat, soy"
+    },
+    {
+      "name": "Wild Mushroom Risotto",
+      "detail": "Charred leek",
+      "tags": ["Vegetarian", "Gluten-free"],
+      "contains": "milk"
+    }
+  ]
 }
