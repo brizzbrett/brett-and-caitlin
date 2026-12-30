@@ -17,7 +17,7 @@ The site is live with "coming soon" notes wherever something isn't decided. Each
 |---|---|---|
 | ~~Times for the day~~ Done (2026-12-30) | `site.json` → `arrivalTime`, `ceremonyTime`, `endTime` (`"16:30"` style; home page, FAQ and calendar) and `schedule.json` → `day[].time`, `until` | "Time to come"; the calendar file is an all-day event |
 | Any weekend events (welcome party Saturday, rehearsal dinner, Monday brunch)? One idea: Saturday May 1 falls on Valborg weekend, Sweden's bonfire welcome to spring, which would make a natural welcome-party theme | `schedule.json` → `weekend` | (section hidden) |
-| Dress code | the "What should I wear?" answer in `faq.json` | "We'll share the dress code with the invitations" |
+| ~~Dress code~~ Done: formal and colorful | the "What should I wear?" answer in `faq.json`, and "Dress code" in `schedule.njk` | |
 | Plus-ones: only named guests, or some parties? | the "Can I bring a date?" answer in `faq.json`, plus the `Plus-one` column in the Sheet | (question hidden) |
 | Kids invited? | the "Are kids invited?" answer in `faq.json` | (question hidden) |
 | Unplugged ceremony? | the "Can I take photos during the ceremony?" answer in `faq.json` | (question hidden) |
