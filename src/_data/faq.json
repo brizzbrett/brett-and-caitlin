@@ -1,6 +1,6 @@
 [
   { "q": "When should I arrive?", "a": "<p>Plan to arrive at {arrival} so you have time to park and find your seat. The ceremony starts at {ceremony}. The rest of the day is on the <a href=\"/schedule/\">schedule</a>.</p>" },
-  { "q": "What should I wear?", "a": "<p>We'll share the dress code with the invitations. Parts of the evening are outside on gravel and lawn, so block heels or flats are kinder than stilettos, and early-May evenings in Virginia cool into the 50s, so bring a layer.</p>", "dressCode": null },
+  { "q": "What should I wear?", "a": "<p><strong>Formal, and colorful!</strong> Dress up, and wear as much color as you like.</p><p>Parts of the evening are outside on gravel and lawn, so block heels or flats are kinder than stilettos, and early-May evenings in Virginia cool into the 50s, so bring a layer.</p>" },
   { "q": "What if it rains?", "a": "<p>We're covered. If the weather turns, the ceremony moves inside to Dover Hall's Grand Ballroom, and the venue makes that call by noon the day before.</p>" },
   { "q": "Is there parking?", "a": "<p>Yes. Parking at Dover Hall is free, with room for everyone. There's no valet.</p><p>If you'd rather not drive home, you can leave your car overnight, as long as you pick it up by 11 AM the next morning.</p>" },
   { "q": "Can I take an Uber or Lyft?", "a": "<p>Rideshares serve Dover Hall, but it's out in the country and waits can be long late at night. Schedule your ride home ahead of time.</p>" },
